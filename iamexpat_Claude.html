@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Netherlands Expat Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .onboarding {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .onboarding h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .progress-track {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .phase {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .phase-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .phase-icon.critical {
+            background: #fee;
+            color: #c00;
+        }
+
+        .phase-icon.important {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .phase-icon.optional {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .phase-title {
+            flex: 1;
+        }
+
+        .phase-title h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .phase-title p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #e9ecef;
+        }
+
+        .checklist-item.completed {
+            opacity: 0.6;
+            background: #d4edda;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist-content {
+            flex: 1;
+        }
+
+        .checklist-content strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .checklist-content small {
+            color: #666;
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge.critical {
+            background: #fee;
+            color: #c00;
+        }
+
+        .badge.important {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.optional {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .deadline {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇳🇱 Your Netherlands Journey</h1>
+            <p>Your personalized expat checklist</p>
+        </div>
+
+        <div class="onboarding" id="onboarding">
+            <h2>Let's get started!</h2>
+            <p style="color: #666; margin-bottom: 30px;">Answer a few quick questions to create your personalized checklist</p>
+            
+            <form id="onboardingForm">
+                <div class="form-group">
+                    <label for="arrivalDate">When did you arrive in the Netherlands?</label>
+                    <input type="date" id="arrivalDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="housingStatus">Current housing situation</label>
+                    <select id="housingStatus" required>
+                        <option value="">Select...</option>
+                        <option value="searching">Still searching for housing</option>
+                        <option value="temporary">Temporary accommodation</option>
+                        <option value="permanent">Permanent housing secured</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="employmentStatus">Employment status</label>
+                    <select id="employmentStatus" required>
+                        <option value="">Select...</option>
+                        <option value="employed">Employed</option>
+                        <option value="self-employed">Self-employed</option>
+                        <option value="student">Student</option>
+                        <option value="not-working">Not currently working</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="familyStatus">Family situation</label>
+                    <select id="familyStatus" required>
+                        <option value="">Select...</option>
+                        <option value="single">Single</option>
+                        <option value="partner">With partner</option>
+                        <option value="children">With children</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Create My Checklist</button>
+            </form>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            <div class="progress-bar">
+                <h3>Your Progress</h3>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+            </div>
+
+            <div id="checklistContainer"></div>
+
+            <button class="btn-reset" onclick="resetApp()">Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        const checklistData = {
+            week1: {
+                title: "Week 1: Critical First Steps",
+                description: "Do these immediately upon arrival",
+                priority: "critical",
+                icon: "🚨",
+                items: [
+                    {
+                        task: "Get a Dutch phone number",
+                        description: "Essential for everything - bank account, registrations, daily life. KPN, Vodafone, or prepaid options available.",
+                        priority: "critical"
+                    },
+                    {
+                        task: "Register at your local municipality (Gemeente)",
+                        description: "Get your BSN (Burgerservicenummer). MUST be done within 5 days of arrival. Book appointment online.",
+                        priority: "critical",
+                        deadline: 5
+                    },
+                    {
+                        task: "Find temporary accommodation",
+                        description: "If not already arranged. AirBnB, hostels, or corporate housing for first weeks.",
+                        priority: "critical",
+                        conditional: "housingStatus === 'searching'"
+                    }
+                ]
+            },
+            month1: {
+                title: "Month 1: Essential Setup",
+                description: "Complete these in your first month",
+                priority: "critical",
+                icon: "⚡",
+                items: [
+                    {
+                        task: "Open a Dutch bank account",
+                        description: "Requires BSN. Popular options: ING, ABN AMRO, Bunq. Needed for salary, rent, utilities.",
+                        priority: "critical"
+                    },
+                    {
+                        task: "Get mandatory health insurance",
+                        description: "Legally required within 4 months. Compare at independer.nl or zorgwijzer.nl. Costs €120-140/month.",
+                        priority: "critical",
+                        deadline: 120
+                    },
+                    {
+                        task: "Register with a GP (huisarts)",
+                        description: "Find one accepting new patients in your area. You MUST go through GP for specialist care.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Apply for DigiD",
+                        description: "Digital ID for all government services. Apply online after receiving BSN, takes 2 weeks by mail.",
+                        priority: "critical"
+                    },
+                    {
+                        task: "Set up internet and utilities",
+                        description: "Internet providers: Ziggo, KPN, Odido. Utilities often included in rent or through landlord.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Get a bike (and a good lock!)",
+                        description: "Essential for Dutch life. Budget €150-300 for used bike, €50+ for U-lock. Register it with police.",
+                        priority: "important"
+                    }
+                ]
+            },
+            months2to4: {
+                title: "Months 2-4: Getting Settled",
+                description: "Important tasks for settling in",
+                priority: "important",
+                icon: "🏠",
+                items: [
+                    {
+                        task: "Collect your BSN card/document",
+                        description: "Should arrive by mail within weeks of registration. Keep it safe - you'll need it often.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Understand your payslip and taxes",
+                        description: "Check tax withholding (loonheffing). Save payslips for tax return. Consider 30% ruling if eligible.",
+                        priority: "important",
+                        conditional: "employmentStatus === 'employed'"
+                    },
+                    {
+                        task: "Start learning basic Dutch",
+                        description: "Not legally required for most, but helps immensely. Free resources: Duolingo, library courses, DutchPod101.",
+                        priority: "optional"
+                    },
+                    {
+                        task: "Join expat and social groups",
+                        description: "Internations, Meetup, Facebook groups. Great for networking and making friends.",
+                        priority: "optional"
+                    },
+                    {
+                        task: "Get OV-chipkaart",
+                        description: "Public transport card. Anonymous at stations or personal card online. Load credit or get subscription.",
+                        priority: "important"
+                    }
+                ]
+            },
+            settling: {
+                title: "Settling In: Life Optimization",
+                description: "Make life smoother and more enjoyable",
+                priority: "optional",
+                icon: "🌟",
+                items: [
+                    {
+                        task: "Register your bike with police",
+                        description: "Free bike registration helps recovery if stolen. Do it online or at police station.",
+                        priority: "optional"
+                    },
+                    {
+                        task: "Learn waste separation rules",
+                        description: "Varies by municipality. Usually: general, paper, plastic/metal/cartons, glass. Check local website.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Understand your tenant rights",
+                        description: "Strong tenant protection in NL. Know your rights regarding deposits, rent increases, termination.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Get a library card",
+                        description: "Usually free or €20/year. Many libraries offer free museum access, book loans, courses.",
+                        priority: "optional"
+                    },
+                    {
+                        task: "Explore beyond your city",
+                        description: "Netherlands is small - easy weekend trips to Amsterdam, Utrecht, Rotterdam, Maastricht, beach towns.",
+                        priority: "optional"
+                    }
+                ]
+            },
+            year1: {
+                title: "Year 1 Milestones",
+                description: "Important annual tasks and deadlines",
+                priority: "important",
+                icon: "📅",
+                items: [
+                    {
+                        task: "File your annual tax return (aangifte)",
+                        description: "Deadline: May 1st of following year. Often get refund. Use tax software or advisor for first time.",
+                        priority: "critical",
+                        deadline: 365
+                    },
+                    {
+                        task: "Review health insurance (November-December)",
+                        description: "Annual switching period. Compare prices and coverage. Can save €200+/year by switching.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Apply for zorgtoeslag (healthcare allowance)",
+                        description: "If income <€38,000, you may qualify for €150/month healthcare subsidy. Apply via toeslagen.nl.",
+                        priority: "important"
+                    },
+                    {
+                        task: "Consider permanent housing search",
+                        description: "If still renting temporarily, start looking seriously. Market is competitive - be patient.",
+                        priority: "important",
+                        conditional: "housingStatus === 'temporary'"
+                    }
+                ]
+            }
+        };
+
+        let userData = {};
+        let completedItems = new Set();
+
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            userData = {
+                arrivalDate: document.getElementById('arrivalDate').value,
+                housingStatus: document.getElementById('housingStatus').value,
+                employmentStatus: document.getElementById('employmentStatus').value,
+                familyStatus: document.getElementById('familyStatus').value
+            };
+
+            document.getElementById('onboarding').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            renderChecklist();
+        });
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            container.innerHTML = '';
+
+            Object.keys(checklistData).forEach(phaseKey => {
+                const phase = checklistData[phaseKey];
+                const phaseDiv = document.createElement('div');
+                phaseDiv.className = 'phase';
+                
+                let phaseHTML = `
+                    <div class="phase-header">
+                        <div class="phase-icon ${phase.priority}">
+                            ${phase.icon}
+                        </div>
+                        <div class="phase-title">
+                            <h3>${phase.title}</h3>
+                            <p>${phase.description}</p>
+                        </div>
+                    </div>
+                `;
+
+                phase.items.forEach((item, index) => {
+                    const itemId = `${phaseKey}-${index}`;
+                    
+                    // Check conditional rendering
+                    if (item.conditional && !eval(item.conditional.replace(/(\w+)/g, 'userData.$1'))) {
+                        return;
+                    }
+
+                    const isCompleted = completedItems.has(itemId);
+                    
+                    phaseHTML += `
+                        <div class="checklist-item ${isCompleted ? 'completed' : ''}" id="${itemId}">
+                            <input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleItem('${itemId}')">
+                            <div class="checklist-content">
+                                <strong>${item.task} <span class="badge ${item.priority}">${item.priority.toUpperCase()}</span></strong>
+                                <small>${item.description}</small>
+                                ${item.deadline ? `<div class="deadline">⏰ Complete within ${item.deadline} days of arrival</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                phaseDiv.innerHTML = phaseHTML;
+                container.appendChild(phaseDiv);
+            });
+
+            updateProgress();
+        }
+
+        function toggleItem(itemId) {
+            if (completedItems.has(itemId)) {
+                completedItems.delete(itemId);
+            } else {
+                completedItems.add(itemId);
+            }
+            
+            const itemDiv = document.getElementById(itemId);
+            itemDiv.classList.toggle('completed');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalItems = document.querySelectorAll('.checklist-item').length;
+            const completedCount = completedItems.size;
+            const percentage = Math.round((completedCount / totalItems) * 100);
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+        }
+
+        function resetApp() {
+            completedItems.clear();
+            userData = {};
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('onboarding').style.display = 'block';
+            document.getElementById('onboardingForm').reset();
+        }
+
+        // Set default date to today
+        document.getElementById('arrivalDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
